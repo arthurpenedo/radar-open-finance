@@ -80,7 +80,7 @@ def test_baixa_paginas_seguindo_next_e_evita_laco():
 def test_resposta_que_nao_e_objeto_levanta_valueerror():
     import pytest
 
-    with pytest.raises(ValueError, match="resposta inesperada de https://x.test/p"):
+    with pytest.raises(ValueError, match=r"resposta inesperada de https://x\.test/p"):
         coleta.baixar_paginas("https://x.test/p", falso_buscador({"https://x.test/p": [1, 2]}))
 
 
