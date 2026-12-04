@@ -79,6 +79,10 @@ def main(argv: list[str] | None = None) -> int:
         if Path(args.saida).is_dir():
             print(f"--saida aponta para uma pasta ({args.saida}); informe um arquivo .html.", file=sys.stderr)
             return 2
+        if any(a.is_file() for a in Path(args.saida).parents):
+            print(f"--saida passa por um arquivo ({args.saida}); informe um caminho dentro de uma pasta.",
+                  file=sys.stderr)
+            return 2
         print(pagina.gravar(args.db, args.saida, args.limite))
         return 0
 

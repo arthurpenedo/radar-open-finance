@@ -45,3 +45,10 @@ def test_comando_pagina_sem_banco_devolve_2_e_nao_cria_o_banco(tmp_path, capsys)
 def test_comando_pagina_com_saida_em_pasta_devolve_2(tmp_path, capsys):
     assert cli.main(["pagina", "--db", _db(tmp_path), "--saida", str(tmp_path)]) == 2
     assert "pasta" in capsys.readouterr().err
+
+
+def test_comando_pagina_com_saida_dentro_de_arquivo_devolve_2(tmp_path, capsys):
+    arq = tmp_path / "arq.txt"
+    arq.write_text("x")
+    assert cli.main(["pagina", "--db", _db(tmp_path), "--saida", str(arq / "p.html")]) == 2
+    assert "passa por um arquivo" in capsys.readouterr().err
