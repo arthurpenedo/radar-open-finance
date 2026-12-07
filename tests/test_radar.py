@@ -364,6 +364,13 @@ def test_baratos_limite_zero_e_banco_inexistente_devolvem_2(tmp_path, capsys):
     assert not (tmp_path / "nao.duckdb").exists()
 
 
+def test_numero_enorme_ou_invalido_vira_none():
+    assert normaliza._num(10**400) is None
+    assert normaliza._num("abc") is None
+    assert normaliza._num("1,5") is None
+    assert normaliza._num("2.5") == 2.5
+
+
 def test_mcp_limite_infinito_ou_nan_usa_o_padrao():
     import json
 

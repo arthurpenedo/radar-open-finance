@@ -6,7 +6,7 @@ from __future__ import annotations
 def _num(valor: object) -> float | None:
     try:
         return float(valor)  # type: ignore[arg-type]
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):  # inteiro com centenas de dígitos não cabe em float
         return None
 
 
