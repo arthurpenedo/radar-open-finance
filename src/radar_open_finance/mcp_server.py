@@ -49,7 +49,7 @@ FERRAMENTAS = [
 def _limite(args: dict) -> int:
     try:
         valor = int(args.get("limite", LIMITE_PADRAO))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):  # 1e999 no JSON vira infinito
         valor = LIMITE_PADRAO
     return max(1, min(valor, LIMITE_MAXIMO))
 

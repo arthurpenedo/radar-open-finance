@@ -362,3 +362,13 @@ def test_baratos_limite_zero_e_banco_inexistente_devolvem_2(tmp_path, capsys):
     assert cli.main(["baratos", "--db", str(tmp_path / "nao.duckdb")]) == 2
     assert "Banco não encontrado" in capsys.readouterr().err
     assert not (tmp_path / "nao.duckdb").exists()
+
+
+def test_mcp_limite_infinito_ou_nan_usa_o_padrao():
+    import json
+
+    from radar_open_finance import mcp_server
+
+    for texto in ("1e999", "-1e999", "NaN"):
+        valor = json.loads(texto)
+        assert mcp_server._limite({"limite": valor}) == mcp_server.LIMITE_PADRAO
