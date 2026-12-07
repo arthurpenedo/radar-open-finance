@@ -77,6 +77,14 @@ def test_baixa_paginas_seguindo_next_e_evita_laco():
     assert coleta.baixar_paginas("https://x.test/p", falso_buscador(respostas)) == [1, 2]
 
 
+def test_data_ou_links_de_tipo_errado_levanta_valueerror():
+    import pytest
+
+    for resposta in ({"data": None}, {"data": {"a": 1}}, {"data": "abc"}, {"data": [], "links": "x"}):
+        with pytest.raises(ValueError, match="resposta inesperada"):
+            coleta.baixar_paginas("https://x.test/p", falso_buscador({"https://x.test/p": resposta}))
+
+
 def test_resposta_que_nao_e_objeto_levanta_valueerror():
     import pytest
 
