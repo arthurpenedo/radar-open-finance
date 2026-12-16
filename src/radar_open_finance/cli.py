@@ -8,7 +8,7 @@ import http.client
 import sys
 from pathlib import Path
 
-from . import banco, coleta, normaliza
+from . import __version__, banco, coleta, normaliza
 
 # produto -> (família da API, normalizador, função que grava)
 PRODUTOS = {
@@ -50,6 +50,7 @@ def coletar(db: str, buscar: coleta.Buscador = coleta.buscar_json, produtos: lis
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="radar-open-finance")
+    ap.add_argument("--version", action="version", version=f"radar-open-finance {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("coletar", help="baixa empréstimos, contas e cartões e grava no DuckDB")
     c.add_argument("--db", default="data/radar.duckdb")
